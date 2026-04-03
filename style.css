@@ -1,0 +1,15 @@
+body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.graficos_linhas canvas {
+    position: relative;
+    width: 40vw;
+    height: 40vh;
+}
+.graficos_barras canvas {
+    position: relative;
+    width: 40vw;
+    height: 40vh;
+}

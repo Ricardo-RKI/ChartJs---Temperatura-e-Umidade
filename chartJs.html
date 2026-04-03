@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementando Chart JS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class = "graficos_temperatura"> 
+    <div class = 'graficos_linhas'> 
+        <canvas id = "ChartJs" aria-label = "Gráfico de Temperatura em Cº"> </canvas>
+    </div>
+
+    <div class = 'graficos_barras'> 
+        <canvas id = "ChartTemperaturaMedia" aria-label = "Gráfico de Temperatura Média"> </canvas>
+    </div>
+</div>
+
+<div class = "graficos_umidade"> 
+    <div class = 'graficos_linhas'> 
+        <canvas id = "ChartUmidade" aria-label = "Gráfico de Umidade do Ar em %"> </canvas>
+    </div>
+
+      <div class = 'graficos_barras'> 
+        <canvas id = "ChartUmidadeMedia" aria-label = "Gráfico de Temperatura Média"> </canvas>
+    </div>
+</div>
+
+</body>
+
+<script>
+
+    const graficoTemperatura = document.getElementById("ChartJs");
+    const graficoUmidade = document.getElementById("ChartUmidade");
+
+    const grafico_Temperatura_media = document.getElementById("ChartTemperaturaMedia");
+    const grafico_Umidade_media = document.getElementById("ChartUmidadeMedia");
+    
+
+    new Chart (graficoTemperatura, {
+        type: 'line',
+        data: {
+            labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+
+            datasets: [{
+                label: "Temperatura em Celsius Cº",
+                data: [30, 29, 28, 25, 22, 23],
+                borderWidth: 1,
+                borderColor: '#FF6384',
+                backgroundColor: '#FFB1C1',
+            }]
+
+        },
+        options: {
+           
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    
+    new Chart (graficoUmidade, {
+        type: "line",
+        data: {
+            labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+
+            datasets: [{
+                label: "Umidade do Ar em Porcentagem",
+                data: [80, 82, 80 , 85, 80, 83],
+                borderWidth: 2,
+                borderColor:'#003366',
+                backgroundColor: '#003366',
+            }]
+        },
+        options : 
+            {
+         
+          scales: {
+            y: {
+                beginAtZero: true,
+            }
+            }
+        }
+    }
+
+    );
+      new Chart (grafico_Temperatura_media, {
+        type: "bar",
+        data: {
+            labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+
+            datasets: [{
+                label: "Temperatura Média em Celsius Cº",
+                data: [22, 24, 27 , 23, 20, 18],
+                borderWidth: 1,
+                borderColor:'#FF6384',
+                backgroundColor: '#FF6384',
+            }]
+        },
+        options : 
+            {
+         
+          scales: {
+            y: {
+                beginAtZero: true
+            }
+            }
+        }
+    }
+
+    );
+
+     new Chart (grafico_Umidade_media, {
+        type: "bar",
+        data: {
+            labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+
+            datasets: [{
+                label: "Umidade Média em porcentagem",
+                data: [22, 24, 27 , 23, 20, 18],
+                borderWidth: 1,
+                borderColor:'#003366',
+                backgroundColor: '#003366',
+            }]
+        },
+        options : 
+            {
+         
+          scales: {
+            y: {
+                beginAtZero: true
+            }
+            }
+        }
+    }
+
+    );
+</script>
+    
+
+</html>
